@@ -19,6 +19,20 @@ npx skills add https://github.com/mattpocock/skills --skill grilling -g -y
 npx skills add https://github.com/mattpocock/skills --skill grill-with-docs -g -y
 npx skills add https://github.com/mattpocock/skills --skill domain-modeling -g -y
 
+# ---- 研究 / 数学 ----
+# research：开后台 agent 对着一手来源（官方文档、源码、规范）做调研，结论逐条带引用，写进一个 md 文件
+# !!! 通用调研 skill，不是数学专用；本地 study skill 的 RESOURCES.md 流程依赖它
+npx skills add https://github.com/mattpocock/skills --skill research -g -y
+
+# ===== 依赖：python-sympy =====
+# sympy skill 本身只是 prompt，真正算数要靠系统 python 的 sympy 包（Arch 走 pacman，不要全局 pip）
+sudo pacman -S --needed python-sympy
+
+# sympy：符号计算（极限、求导、积分、级数展开、解方程、符号线代、LaTeX 输出），用来验算手推结果
+npx skills add https://github.com/k-dense-ai/scientific-agent-skills --skill sympy -g -y
+# !!! 安装时会报 "PromptScript does not support global skill installation"，那是副产品格式的告警，
+# !!! skill 本体已复制到 ~/.agents/skills，不影响使用
+
 # ---- 前端 ----
 # frontend-design：生成有设计感、拒绝「AI 味」的前端界面（排版/配色/动效）
 npx skills add https://github.com/anthropics/skills --skill frontend-design -g -y
